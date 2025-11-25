@@ -5,13 +5,13 @@ import plotly.express as px
 import torch
 from var2_model import VM
 
-
+@st.cache_data
 def l_d(fn):
     d = pd.read_csv(fn)
     d['t'] = d.index
     return d
 
-
+@st.cache_resource
 def l_m(k_v):
     m = VM(k_v)
     m.load_state_dict(torch.load('results/theta_star.pt'))
